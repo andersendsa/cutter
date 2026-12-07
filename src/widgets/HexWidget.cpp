@@ -241,6 +241,9 @@ HexWidget::HexWidget(QWidget *parent)
     fetchData();
     updateCursorMeta();
 
+    connect(Config(), &Configuration::hexOptionsChanged, this,
+            [this]() { setItemGroupSize(Core()->getConfigb("hex.pairs") ? 2 : 1); });
+
     connect(&cursor.blinkTimer, &QTimer::timeout, this, &HexWidget::onCursorBlinked);
     cursor.setBlinkPeriod(1000);
     cursor.startBlinking();
@@ -403,7 +406,8 @@ void HexWidget::updateCounts()
 
 void HexWidget::setFixedLineSize(int lineSize)
 {
-    if (lineSize < 1 || lineSize < itemGroupByteLen() || lineSize % itemGroupByteLen()) {
+    const int groupBytes = lineSize == 1 ? itemByteLen : itemGroupByteLen();
+    if (lineSize < groupBytes || lineSize % groupBytes) {
         updateCounts();
         return;
     }
@@ -1231,8 +1235,9 @@ void HexWidget::contextMenuEvent(QContextMenuEvent *event)
     QMenu *formatMenu = menu->addMenu(tr("Item format:"));
     formatMenu->addActions(actionsItemFormat);
     menu->addMenu(rowSizeMenu);
-    menu->addAction(actionHexPairs);
     menu->addAction(actionItemBigEndian);
+    QMenu *globalOptions = menu->addMenu(tr("Global options"));
+    globalOptions->addAction(actionHexPairs);
     QMenu *writeMenu = menu->addMenu(tr("Edit"));
     writeMenu->addActions(actionsWriteString);
     writeMenu->addSeparator();
@@ -1293,13 +1298,8 @@ void HexWidget::onCursorBlinked()
 
 void HexWidget::onHexPairsModeEnabled(bool enable)
 {
-    // Sync configuration
     Core()->setConfig("hex.pairs", enable);
-    if (enable) {
-        setItemGroupSize(2);
-    } else {
-        setItemGroupSize(1);
-    }
+    emit Config()->hexOptionsChanged();
 }
 
 void HexWidget::copy()

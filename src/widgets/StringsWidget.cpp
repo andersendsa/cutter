@@ -223,10 +223,11 @@ StringsWidget::StringsWidget(MainWindow *main)
         ui->quickFilterView->setItemCount(proxyModel->rowCount());
     });
 
-    auto showRawStringsChecked = [this](bool checked) {
-        Config()->setShowRawStrings(checked);
+    connect(Config(), &Configuration::rawStringsChanged, this, [this](bool checked) {
+        ui->rawStringsCheckBox->setChecked(checked);
         refreshStrings();
-    };
+    });
+    auto showRawStringsChecked = [](bool checked) { Config()->setShowRawStrings(checked); };
 #if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
     connect(ui->rawStringsCheckBox, &QCheckBox::checkStateChanged, this, showRawStringsChecked);
 #else

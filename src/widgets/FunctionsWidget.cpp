@@ -547,6 +547,7 @@ FunctionsWidget::FunctionsWidget(MainWindow *main)
     actionVertical.setCheckable(true);
     actionVertical.setActionGroup(viewTypeGroup);
     connect(&actionVertical, &QAction::toggled, this, &FunctionsWidget::onActionVerticalToggled);
+    titleContextMenu->addSection(tr("Global layout"));
     titleContextMenu->addActions(viewTypeGroup->actions());
 
     Shortcuts()->setupAction(actionRename, "Functions.rename");
@@ -566,7 +567,10 @@ FunctionsWidget::FunctionsWidget(MainWindow *main)
     ui->treeView->addActions(itemContextMenu->actions());
 
     // Use a custom context menu on the dock title bar
-    if (!functionModel->isNested()) {
+    connect(Config(), &Configuration::functionsLayoutChanged, this, [this](const QString &layout) {
+        (layout == "vertical" ? actionVertical : actionHorizontal).setChecked(true);
+    });
+    if (Config()->getFunctionsWidgetLayout() != "vertical") {
         actionHorizontal.setChecked(true);
     } else {
         actionVertical.setChecked(true);

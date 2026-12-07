@@ -5,6 +5,7 @@ cutter_add_layer_tests(ui
     test_EditVariablesDialog
     test_FlagDialog
     test_HexdumpRangeDialog
+    test_HexOptions
     test_LayoutManager
     test_MarkDialog
     test_OpenFile

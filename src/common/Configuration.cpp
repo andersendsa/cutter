@@ -220,6 +220,7 @@ int Configuration::getNewFileLastClicked()
 
 void Configuration::resetAll()
 {
+    const bool showedRawStrings = getShowRawStrings();
     // Don't reset all rizin vars, that currently breaks a bunch of stuff.
     // settingsFile.remove()+loadInitials() should reset all settings configurable using Cutter GUI.
 
@@ -230,6 +231,10 @@ void Configuration::resetAll()
     s.clear();
 
     loadInitial();
+    const bool showRawStrings = getShowRawStrings();
+    if (showRawStrings != showedRawStrings) {
+        emit rawStringsChanged(showRawStrings);
+    }
     emit fontsUpdated();
 }
 
@@ -819,7 +824,11 @@ bool Configuration::getPreviewValue() const
 
 void Configuration::setShowRawStrings(bool enabled)
 {
+    if (getShowRawStrings() == enabled) {
+        return;
+    }
     s.setValue("showRawStrings", enabled);
+    emit rawStringsChanged(enabled);
 }
 
 bool Configuration::getShowRawStrings() const
@@ -937,7 +946,11 @@ QString Configuration::getFunctionsWidgetLayout()
 
 void Configuration::setFunctionsWidgetLayout(const QString &layout)
 {
+    if (getFunctionsWidgetLayout() == layout) {
+        return;
+    }
     s.setValue("functionsWidgetLayout", layout);
+    emit functionsLayoutChanged(layout);
 }
 
 void Configuration::setNavBarLegendEnabled(bool enabled)

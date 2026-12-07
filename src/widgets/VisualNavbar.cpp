@@ -470,7 +470,7 @@ QString VisualNavbar::toolTipForAddress(RVA address)
 void VisualNavbar::showLegendContextMenu(const QPoint &pos)
 {
     QMenu menu(this);
-    QAction *toggleLegend = menu.addAction(tr("Show Legend"));
+    QAction *toggleLegend = menu.addAction(tr("Show Legend (global)"));
     toggleLegend->setCheckable(true);
     toggleLegend->setChecked(Config()->getNavBarLegendEnabled());
 

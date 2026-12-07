@@ -1,5 +1,6 @@
 #include "RizinConfigOptionsWidget.h"
 
+#include "Configuration.h"
 #include "Cutter.h"
 #include "dialogs/IntervalDialog.h"
 #include "dialogs/StringListDialog.h"
@@ -607,6 +608,9 @@ void RizinConfigOptionsWidget::handleConfigOptionChanged(const QModelIndex &topL
     }
 
     Core()->setConfig(evalVar.name, evalVar.value);
+    if (evalVar.name == "hex.pairs") {
+        emit Config()->hexOptionsChanged();
+    }
     triggerOptionsChanged(getOptionChangedFromEvalVar(evalVar.name));
 
     ui->treeView->expandAll();
@@ -660,6 +664,7 @@ RizinConfigOptionsWidget::getOptionChangedFromEvalVar(const QString &name)
 void RizinConfigOptionsWidget::resetToDefaultBtnPressed()
 {
     Core()->resetConfig();
+    emit Config()->hexOptionsChanged();
     triggerOptionsChanged(OptionChanged::All);
     Core()->triggerRefreshAll();
     updateItemCount();

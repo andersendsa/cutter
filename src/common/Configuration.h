@@ -406,6 +406,9 @@ public:
 public slots:
     void refreshFont();
 signals:
+    void hexOptionsChanged();
+    void rawStringsChanged(bool enabled);
+    void functionsLayoutChanged(const QString &layout);
     void fontsUpdated();
     void colorsUpdated();
     void interfaceThemeChanged();

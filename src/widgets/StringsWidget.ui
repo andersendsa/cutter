@@ -67,7 +67,7 @@
       <item>
        <widget class="QCheckBox" name="rawStringsCheckBox">
         <property name="text">
-         <string>Show Raw Strings</string>
+          <string>Show Raw Strings (global)</string>
         </property>
        </widget>
       </item>
